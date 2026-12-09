@@ -10,7 +10,7 @@ class CreateSampleItemUseCase {
 
   final SampleRepository _repository;
 
-  AsyncEither<SampleItemEntities> call(CreateSampleItemParams params) {
+  AsyncEither<SampleItemEntity> call(CreateSampleItemParams params) {
     return _repository.createItem(params);
   }
 }

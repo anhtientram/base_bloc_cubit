@@ -7,6 +7,7 @@ import '../../../../l10n/gen/l10n.dart';
 import '../../../widgets/app_card.dart';
 import '../../../widgets/app_state_view.dart';
 import '../cubit/sample_cubit.dart';
+import '../models/sample_localization.dart';
 import '../models/sample_model.dart';
 
 class SampleView extends StatelessWidget {
@@ -173,11 +174,44 @@ class _SampleItemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalization.current;
+    final isActive = item.status.isActive;
+
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(item.name, style: Theme.of(context).textTheme.titleMedium),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  item.name,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
+              SizedBox(width: AppSpacing.s8.w),
+              Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppSpacing.s8.w,
+                  vertical: AppSpacing.s2.h,
+                ),
+                decoration: BoxDecoration(
+                  color: isActive
+                      ? AppColors.secondaryLight
+                      : AppColors.neutral100,
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Text(
+                  l10n.sampleItemStatusLabel(item.status),
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: isActive
+                        ? AppColors.secondaryDark
+                        : AppColors.textSecondary,
+                  ),
+                ),
+              ),
+            ],
+          ),
           if (item.description != null) ...[
             SizedBox(height: AppSpacing.s6.h),
             Text(item.description!),

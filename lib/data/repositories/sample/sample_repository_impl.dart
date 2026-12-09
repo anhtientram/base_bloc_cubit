@@ -19,18 +19,18 @@ class SampleRepositoryImpl implements SampleRepository {
   final SampleRemoteDataSource _remoteDataSource;
 
   @override
-  AsyncEither<List<SampleItemEntities>> getItems() async {
+  AsyncEither<List<SampleItemEntity>> getItems() async {
     final result = await _remoteDataSource.getItems();
-    return result.map((items) => items.map(SampleMapper.toEntities).toList());
+    return result.map((items) => items.map(SampleMapper.toEntity).toList());
   }
 
   @override
-  AsyncEither<SampleItemEntities> createItem(
+  AsyncEither<SampleItemEntity> createItem(
     CreateSampleItemParams params,
   ) async {
     final result = await _remoteDataSource.createItem(
       SampleMapper.toCreateRequest(params),
     );
-    return result.map(SampleMapper.toEntities);
+    return result.map(SampleMapper.toEntity);
   }
 }

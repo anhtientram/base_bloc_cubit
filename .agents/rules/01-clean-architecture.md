@@ -28,7 +28,7 @@ lib/
 │   ├── helpers/                    # SnackBarHelper, UnauthorizedSessionHandler
 │   └── themes/                     # AppColors, AppTextStyle, AppTheme
 ├── domains/
-│   ├── entities/<feature>/         # Domain entities + Params (thuần Dart)
+│   ├── entities/<feature>/         # <feature>_entities.dart, <feature>_enums.dart, <feature>_params.dart (thuần Dart)
 │   ├── repositories/<feature>/     # abstract interface class Repository
 │   └── usecases/<feature>/         # @lazySingleton UseCase (1 nghiệp vụ = 1 file)
 ├── data/
@@ -68,3 +68,14 @@ lib/
 
 - Bên trong `lib/`, luôn ưu tiên **relative import** (`import '../../../domains/...'`) thay vì `import 'package:<app_name>/...'` để dễ nhân bản base sang repo khác.
 - Tham chiếu chuẩn cho mọi module mới: `sample` (`lib/domains/*/sample/`, `lib/data/*/sample/`, `lib/presentations/pages/sample/`).
+
+## 5. Quy ước đặt tên Entity & tách Enum nghiệp vụ
+
+1. **Tên class Entity luôn ở số ít (`*Entity`):** Ví dụ `SampleItemEntity`, `AuthUserEntity` — đúng ngữ nghĩa OOP/Clean Architecture và Effective Dart (`List<AuthUserEntity>` thay vì lặp số nhiều `List<SampleItemEntities>`).
+2. **Tên file giữ số nhiều khi gom nhiều class cùng loại:** `<feature>_entities.dart`, `<feature>_enums.dart`, `<feature>_params.dart`.
+3. **Tách riêng `<feature>_enums.dart` trong `lib/domains/entities/<feature>/`:**
+   - Chứa toàn bộ enum nghiệp vụ thuần Dart của feature (kèm `fromRaw(String? value)` và helper getters như `isActive`), có thể `export '<feature>_enums.dart';` từ `<feature>_entities.dart`.
+   - `Mapper` (tầng `data`) dùng `fromRaw(...)` để chuyển chuỗi raw từ DTO sang enum; `UI Model` và `Components` (tầng `presentations`) dùng trực tiếp enum từ `domains`, tránh lặp enum hoặc parse chuỗi raw rải rác.
+   - Tránh tạo 2 enum trùng ngữ nghĩa giữa các màn con trong cùng feature (dùng chung 1 enum trong `<feature>_enums.dart`).
+   - Để hiển thị nhãn đa ngôn ngữ cho enum trên UI, viết `extension <Feature>LocalizationX on AppLocalization` tại `presentations/pages/<feature>/models/<feature>_localization.dart` (xem `.agents/rules/02-presentation-bloc-cubit.md`).
+   - Đặt tên enum nghiệp vụ gắn với thực thể (ví dụ `SampleItemStatus`, `AuthRole`) để tránh đụng tên với state enum của Cubit/Bloc (ví dụ `SampleStatus`).

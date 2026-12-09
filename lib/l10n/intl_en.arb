@@ -35,5 +35,8 @@
   "sampleLoaded": "Sample data loaded",
   "sampleLoadError": "Failed to load sample data",
   "sampleCreateError": "Failed to create sample item",
-  "sampleRequired": "Please enter an item name"
+  "sampleRequired": "Please enter an item name",
+  "sampleStatusActive": "Active",
+  "sampleStatusInactive": "Inactive",
+  "sampleStatusUnknown": "Unknown"
 }

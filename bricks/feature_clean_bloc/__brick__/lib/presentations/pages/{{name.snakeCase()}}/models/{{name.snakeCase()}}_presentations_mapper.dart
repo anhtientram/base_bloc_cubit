@@ -9,6 +9,7 @@ abstract final class {{name.pascalCase()}}PresentationsMapper {
       id: entity.id,
       title: entity.title,
       subtitle: entity.subtitle,
+      status: entity.status,
     );
   }
 }

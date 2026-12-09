@@ -19,7 +19,7 @@ void main() {
   late _MockCreateSampleItemUseCase createSampleItem;
 
   final createdAt = DateTime(2026, 1, 1, 9);
-  final sampleEntity = SampleItemEntities(
+  final sampleEntity = SampleItemEntity(
     id: '1',
     name: 'Mục 1',
     description: 'Mô tả 1',
@@ -92,7 +92,7 @@ void main() {
     blocTest<SampleCubit, SampleState>(
       'create emits submitting then prepends new item on success',
       build: () {
-        final newEntity = SampleItemEntities(
+        final newEntity = SampleItemEntity(
           id: '2',
           name: 'Mục 2',
           description: 'Mô tả 2',

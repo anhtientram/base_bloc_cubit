@@ -15,11 +15,13 @@ class {{name.pascalCase()}}ItemResponse {
     required this.id,
     required this.title,
     this.subtitle,
+    this.status,
   });
 
   final String id;
   final String title;
   final String? subtitle;
+  final String? status;
 
   factory {{name.pascalCase()}}ItemResponse.fromJson(
     Map<String, dynamic> json,

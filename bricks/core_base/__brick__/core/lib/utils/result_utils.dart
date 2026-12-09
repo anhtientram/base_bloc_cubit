@@ -132,9 +132,7 @@ final class ResultUtils {
 
   static String? _normalizeNonEmpty(String? value) {
     final trimmed = value?.trim();
-    if (trimmed == null ||
-        trimmed.isEmpty ||
-        trimmed.toLowerCase() == 'null') {
+    if (trimmed == null || trimmed.isEmpty || trimmed.toLowerCase() == 'null') {
       return null;
     }
     return trimmed;

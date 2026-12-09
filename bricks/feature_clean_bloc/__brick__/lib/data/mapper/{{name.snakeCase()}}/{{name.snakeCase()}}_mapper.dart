@@ -9,6 +9,7 @@ abstract final class {{name.pascalCase()}}Mapper {
       id: response.id,
       title: response.title,
       subtitle: response.subtitle,
+      status: {{name.pascalCase()}}ItemStatus.fromRaw(response.status),
     );
   }
 }

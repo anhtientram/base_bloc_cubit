@@ -35,5 +35,8 @@
   "sampleLoaded": "Đã tải dữ liệu mẫu",
   "sampleLoadError": "Không thể tải dữ liệu mẫu",
   "sampleCreateError": "Không thể tạo mục mẫu",
-  "sampleRequired": "Vui lòng nhập tên mục"
+  "sampleRequired": "Vui lòng nhập tên mục",
+  "sampleStatusActive": "Đang hoạt động",
+  "sampleStatusInactive": "Ngừng hoạt động",
+  "sampleStatusUnknown": "Không xác định"
 }

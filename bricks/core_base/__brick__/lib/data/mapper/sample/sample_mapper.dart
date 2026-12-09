@@ -12,11 +12,12 @@ abstract final class SampleMapper {
     );
   }
 
-  static SampleItemEntities toEntities(SampleItemResponse response) {
-    return SampleItemEntities(
+  static SampleItemEntity toEntity(SampleItemResponse response) {
+    return SampleItemEntity(
       id: response.id,
       name: response.name,
       description: response.description,
+      status: SampleItemStatus.fromRaw(response.status),
       createdAt: response.createdAt,
     );
   }

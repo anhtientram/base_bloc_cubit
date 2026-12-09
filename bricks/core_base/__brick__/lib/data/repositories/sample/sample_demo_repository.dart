@@ -11,7 +11,7 @@ import '../../../domains/repositories/sample/sample_repository.dart';
 class SampleDemoRepository implements SampleRepository {
   SampleDemoRepository()
     : _items = [
-        SampleItemEntities(
+        SampleItemEntity(
           id: 'sample-1',
           name: 'Mục mẫu đầu tiên',
           description: 'Dữ liệu local để mở app và xem ngay module mẫu.',
@@ -19,17 +19,17 @@ class SampleDemoRepository implements SampleRepository {
         ),
       ];
 
-  final List<SampleItemEntities> _items;
+  final List<SampleItemEntity> _items;
 
   @override
-  AsyncEither<List<SampleItemEntities>> getItems() async =>
+  AsyncEither<List<SampleItemEntity>> getItems() async =>
       right(List.unmodifiable(_items));
 
   @override
-  AsyncEither<SampleItemEntities> createItem(
+  AsyncEither<SampleItemEntity> createItem(
     CreateSampleItemParams params,
   ) async {
-    final item = SampleItemEntities(
+    final item = SampleItemEntity(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
       name: params.name,
       description: params.description,

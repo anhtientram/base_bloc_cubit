@@ -10,5 +10,5 @@ class GetSampleItemsUseCase {
 
   final SampleRepository _repository;
 
-  AsyncEither<List<SampleItemEntities>> call() => _repository.getItems();
+  AsyncEither<List<SampleItemEntity>> call() => _repository.getItems();
 }
