@@ -24,6 +24,9 @@ grep -rnE "data/models|data/data_source|data/mapper|package:dio|package:retrofit
 
 # 3. Hạn chế hardcode mã màu hex ngoài lib/core/themes/
 grep -rnE "Color\(0x" lib/presentations/ || echo "OK: No raw hex colors in UI"
+
+# 4. Kiểm tra KHÔNG có file generated nào bị track/commit trong Git
+git ls-files | grep -E "(\.g\.dart|\.freezed\.dart|\.config\.dart|lib/core/gen/|lib/l10n/gen/)" && echo "FAIL: Generated files are tracked in Git!" || echo "OK: No generated files tracked in Git"
 ```
 
 ### 2. Đồng bộ Codegen (khi có thay đổi `.arb`, DTO, API, DI hoặc Assets)

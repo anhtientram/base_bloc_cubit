@@ -24,7 +24,7 @@ Repository này là **project base chuẩn** để tái sử dụng cho nhiều 
 6. **Widget dùng chung phải tùy biến được:** Không gán cứng màu sắc, chiều cao, padding, radius hoặc text style trong shared widgets; luôn nhận optional override params và fallback về theme/token.
 7. **Không hardcode text hay token:** Toàn bộ chuỗi hiển thị phải đi qua `AppLocalization` (`intl_vi.arb` + `intl_en.arb`); màu/cỡ/bo góc đi qua `AppColors`, `AppSpacing.s*`, `AppRadius`, `AppTextStyle`.
 8. **Import tương đối trong `lib/`:** Dùng relative import giữa các file trong `lib/` (tránh `package:<tên_app>/...`) để dễ clone/chuyển sang project mới hoặc đóng gói Mason.
-9. **Không sửa tay file generated & luôn giữ `core/` sạch:** Không chỉnh `*.g.dart`, `di.config.dart`, `assets.gen.dart`, `lib/l10n/gen/**`; không đưa nghiệp vụ đặc thù hoặc pub nặng không dùng chung vào `core/`. (Xem `.agents/rules/05-di-codegen-testing-and-base-hygiene.md`)
+9. **Không sửa tay & không push file generated lên Git; luôn giữ `core/` sạch:** Không chỉnh sửa tay và **cấm** commit/push `*.g.dart`, `*.freezed.dart`, `*.config.dart`, `lib/core/gen/`, `lib/l10n/gen/` (đã chặn trong `.gitignore`; sau khi `clone`/`pull` tự chạy `intl_utils` + `build_runner`); không đưa nghiệp vụ đặc thù hoặc pub nặng không dùng chung vào `core/`. (Xem `.agents/rules/05-di-codegen-testing-and-base-hygiene.md`)
 10. **Quality Gate bắt buộc:** Mỗi task chỉ được coi là xong khi `dart run build_runner build`, `flutter analyze` (`core/` và root = 0 issues) và `flutter test` đều pass.
 
 ## 3. Tiến trình làm việc chuẩn (Workflow)

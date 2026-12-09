@@ -23,6 +23,11 @@ summary: Quy tắc DI (get_it/injectable), tối ưu build_runner, yêu cầu te
   dart run build_runner build --delete-conflicting-outputs
   ```
 
+### Chặn push file generated lên Git
+- Toàn bộ file sinh tự động ở tầng app (`*.g.dart`, `*.freezed.dart`, `*.config.dart`, `lib/core/gen/`, `lib/l10n/gen/`) đều nằm trong `.gitignore` để tránh conflict merge và rác commit.
+- *(Riêng `core/lib/locales/generated/` giữ lại trên Git vì package `core/` không có cấu hình `l10n.yaml`/`intl_utils` riêng để tự sinh lại.)*
+- **Cấm** dùng `git add -f` để đẩy các file generated tầng app lên Git. Khi vừa `git clone`, `git pull`, hoặc đổi nhánh, chạy 2 lệnh codegen ở trên để tái tạo local.
+
 ## 3. Tiêu chuẩn Testing tối thiểu
 
 - **Unit test (`bloc_test` + `mocktail`)** cho mọi `Cubit`/`Bloc` mới:

@@ -46,3 +46,13 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Generated code (do not commit — regenerate via intl_utils & build_runner)
+*.g.dart
+*.freezed.dart
+*.mocks.dart
+*.gr.dart
+*.config.dart
+lib/core/gen/
+lib/l10n/gen/
+core/lib/**/gen/

@@ -2,7 +2,8 @@ import 'dart:io';
 
 /// Synchronizes the working reference app (`AGENTS.md`, `.agents/`, `assets/`,
 /// `core/`, `lib/`, `test/`, `build.yaml`, `analysis_options.yaml`,
-/// `pubspec.yaml`) into `bricks/core_base/__brick__/`.
+/// `pubspec.yaml`, and Android flavor files `android/app/build.gradle.kts`,
+/// `android/app/proguard-rules.pro`) into `bricks/core_base/__brick__/`.
 ///
 /// Run from repository root:
 ///   dart run tool/sync_bricks.dart
@@ -26,6 +27,8 @@ Future<void> main() async {
     'analysis_options.yaml',
     'build.yaml',
     'pubspec.yaml',
+    'android/app/build.gradle.kts',
+    'android/app/proguard-rules.pro',
   ];
 
   const rootDirs = <String>[
@@ -89,6 +92,11 @@ bool _shouldSkip(String relativePath) {
   if (segments.contains('.dart_tool')) return true;
   if (segments.contains('build')) return true;
   if (segments.last == 'pubspec.lock') return true;
+  if (relativePath.endsWith('.g.dart')) return true;
+  if (relativePath.endsWith('.freezed.dart')) return true;
+  if (relativePath.endsWith('.config.dart')) return true;
+  if (relativePath.startsWith('lib/core/gen/')) return true;
+  if (relativePath.startsWith('lib/l10n/gen/')) return true;
   return false;
 }
 
@@ -120,6 +128,17 @@ Future<void> _copyTransformedFile({
     );
   } else if (relativePath.startsWith('assets/env/.env.')) {
     content = content.replaceAll('Base App', '{{app_name}}');
+  } else if (relativePath == 'android/app/build.gradle.kts') {
+    content = content
+        .replaceFirst(
+          RegExp(r'namespace\s*=\s*"[^"]+"'),
+          'namespace = "{{android_namespace}}"',
+        )
+        .replaceFirst(
+          RegExp(r'applicationId\s*=\s*"[^"]+"'),
+          'applicationId = "{{android_application_id}}"',
+        )
+        .replaceAll('Base App', '{{app_name}}');
   } else if (relativePath == 'analysis_options.yaml') {
     content = content.replaceAll(
       RegExp(r'^\s*-\s*bricks/\*\*\r?\n?', multiLine: true),
