@@ -1,0 +1,58 @@
+---
+summary: Quy ước kiến trúc Clean Architecture + BLoC/Cubit, xử lý lỗi, tái sử dụng UI và quy trình làm việc bắt buộc cho toàn bộ repository base và các dự án kế thừa từ base này.
+---
+
+# AGENTS.md — Quy chuẩn Base Flutter (`Clean Architecture + BLoC/Cubit`)
+
+Repository này là **project base chuẩn** để tái sử dụng cho nhiều dự án Flutter. Mọi thay đổi, tính năng mới hoặc chuyển giao từ thiết kế UI đều **bắt buộc** tuân thủ quy chuẩn bên dưới.
+
+## 1. Công nghệ & Hạ tầng chuẩn
+
+- **Kiến trúc:** Clean Architecture (`domains` / `data` / `presentations`) + local package `core/`.
+- **State Management:** `flutter_bloc` (`Cubit` mặc định cho luồng tuyến tính/CRUD; `Bloc` cho search debounce, multi-filter, phân trang đồng thời).
+- **DI & Codegen:** `get_it` + `injectable`, `Dio` + `Retrofit`, `json_serializable`, `flutter_gen_runner`, `intl_utils`.
+- **Routing & UI:** `go_router`, `flutter_screenutil`, `AppColors` / `AppTextStyle` / `AppSpacing` (`s2`..`s96`) / `AppRadius`.
+- **Testing:** `flutter_test`, `bloc_test`, `mocktail`.
+
+## 2. 10 Quy tắc bất di bất dịch
+
+1. **Đúng tầng Clean Architecture:** `domains` thuần Dart; `data` phụ thuộc `domains`; `presentations` phụ thuộc `domains`, **cấm** import `data/models`, `data/data_source` hay `Dio`/`Retrofit` trực tiếp vào UI hoặc Cubit/Bloc. (Xem `.agents/rules/01-clean-architecture.md`)
+2. **Tách 4 phần trong `presentations/pages/<feature>/`:** Bắt buộc tách `<feature>_screen.dart`, `components/`, `cubit/` (hoặc `bloc/`), và `models/`. (Xem `.agents/rules/02-presentation-bloc-cubit.md`)
+3. **Cubit/Bloc tuyệt đối không chứa UI/ngôn ngữ:** Không import `flutter/material.dart`, `BuildContext`, `Widget`, `AppLocalization`, `SnackBarHelper`, `AppNavigator`, hay `WidgetUtils` trong `cubit/` hoặc `bloc/`.
+4. **Ưu tiên lỗi API → Fallback custom ở UI:** `RemoteDataSource` dùng `ResultUtils.guardRemote` lấy `message` từ API; Cubit giữ nguyên `failure.message`; Screen/View hiển thị `AppStringUtils.nullIfBlank(state.errorMessage) ?? fallbackL10n`. (Xem `.agents/rules/03-error-handling.md`)
+5. **Audit dùng chung trước khi code UI:** Khi nhận thiết kế (Figma/ảnh), luôn kiểm tra `lib/presentations/widgets/`, `lib/core/themes/` và `core/lib/utils/` trước để tái sử dụng hoặc mở rộng widget có sẵn. (Xem `.agents/rules/04-ui-reuse-and-customizable-widgets.md`)
+6. **Widget dùng chung phải tùy biến được:** Không gán cứng màu sắc, chiều cao, padding, radius hoặc text style trong shared widgets; luôn nhận optional override params và fallback về theme/token.
+7. **Không hardcode text hay token:** Toàn bộ chuỗi hiển thị phải đi qua `AppLocalization` (`intl_vi.arb` + `intl_en.arb`); màu/cỡ/bo góc đi qua `AppColors`, `AppSpacing.s*`, `AppRadius`, `AppTextStyle`.
+8. **Import tương đối trong `lib/`:** Dùng relative import giữa các file trong `lib/` (tránh `package:<tên_app>/...`) để dễ clone/chuyển sang project mới hoặc đóng gói Mason.
+9. **Không sửa tay file generated & luôn giữ `core/` sạch:** Không chỉnh `*.g.dart`, `di.config.dart`, `assets.gen.dart`, `lib/l10n/gen/**`; không đưa nghiệp vụ đặc thù hoặc pub nặng không dùng chung vào `core/`. (Xem `.agents/rules/05-di-codegen-testing-and-base-hygiene.md`)
+10. **Quality Gate bắt buộc:** Mỗi task chỉ được coi là xong khi `dart run build_runner build`, `flutter analyze` (`core/` và root = 0 issues) và `flutter test` đều pass.
+
+## 3. Tiến trình làm việc chuẩn (Workflow)
+
+1. **Đọc ngữ cảnh & Rules:** Kiểm tra `AGENTS.md`, `.agents/rules/*.md` và module mẫu `sample` (`lib/**/sample/`).
+2. **Chọn đúng Skill theo loại việc** trong `.agents/skills/`:
+   - Tạo feature mới hoàn chỉnh → `create-feature-module`
+   - Dựng màn hình từ design / Figma → `design-to-flutter-ui`
+   - Đấu nối REST API mới → `integrate-rest-api`
+   - Rà soát trước khi hoàn thành / commit → `verify-quality-gate`
+3. **Thực thi theo chiều Clean:** `Domain` (Entity, Repo interface, UseCase) → `Data` (API, DTO, DataSource, Mapper, RepoImpl) → `Codegen` (`build_runner`) → `Presentation` (`models`, `cubit/bloc`, `components`, `screen`) → `Routes` & `l10n` → `Tests`.
+4. **Chạy Quality Gate** trước khi báo cáo kết quả.
+
+## 4. Lệnh thường dùng
+
+```bash
+# Cài dependencies (chạy cho core trước nếu có sửa core/pubspec.yaml)
+cd core && flutter pub get && cd .. && flutter pub get
+
+# Sinh l10n từ intl_vi.arb / intl_en.arb
+dart run intl_utils:generate
+
+# Sinh code DI (injectable), JSON, Retrofit, Assets
+dart run build_runner build --delete-conflicting-outputs
+
+# Kiểm tra tĩnh toàn dự án
+cd core && flutter analyze && cd .. && flutter analyze
+
+# Chạy toàn bộ unit & widget tests
+flutter test
+```

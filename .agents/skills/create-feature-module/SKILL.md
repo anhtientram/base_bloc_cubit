@@ -1,0 +1,56 @@
+---
+name: create-feature-module
+description: >-
+  Guides the creation of a new feature module following Clean Architecture
+  (domains, data, presentations with screen/components/cubit/models), DI
+  registration, l10n, routing, and tests. Use when the user asks to add a new
+  screen, feature, or module to the app.
+---
+
+# Create Feature Module
+
+Quy trình chuẩn để dựng một feature `<feature>` hoàn chỉnh (tham chiếu mẫu: `lib/**/sample/`).
+
+## Prerequisites
+
+Đọc trước `.agents/rules/01-clean-architecture.md`, `.agents/rules/02-presentation-bloc-cubit.md`, và `.agents/rules/03-error-handling.md`.
+
+## Steps
+
+### 1. Tầng Domain (`lib/domains/`)
+1. Tạo `lib/domains/entities/<feature>/<feature>_entities.dart`: các entity & params thuần Dart (dùng `Equatable` nếu cần so sánh).
+2. Tạo `lib/domains/repositories/<feature>/<feature>_repository.dart`: `abstract interface class <Feature>Repository` trả về `AsyncEither<T>`.
+3. Tạo từng UseCase trong `lib/domains/usecases/<feature>/<action>_usecase.dart`, gắn `@lazySingleton`.
+
+### 2. Tầng Data (`lib/data/`)
+1. Thêm endpoint vào `lib/data/data_source/remote/api_endpoints.dart` (và query/path params vào `hardcode_params.dart` nếu cần).
+2. Tạo DTO Request/Response gắn `@JsonSerializable()` trong `lib/data/models/request/<feature>/` và `lib/data/models/response/<feature>/`.
+3. Tạo `lib/data/data_source/remote/<feature>/<feature>_api.dart` (`@RestApi()`), đăng ký trong `lib/core/di/remote_api_module.dart`.
+4. Tạo `<feature>_remote_data_source.dart` (`@lazySingleton`), bọc mọi call bằng `ResultUtils.guardRemote`.
+5. Tạo `lib/data/mapper/<feature>/<feature>_mapper.dart` (DTO ↔ Entity/Request).
+6. Tạo `lib/data/repositories/<feature>/<feature>_repository_impl.dart` gắn `@LazySingleton(as: <Feature>Repository)`.
+
+### 3. Sinh code DI, JSON, Retrofit
+```bash
+dart run build_runner build --delete-conflicting-outputs
+```
+
+### 4. Tầng Presentations (`lib/presentations/pages/<feature>/`)
+Tạo đủ 4 thư mục/file:
+1. `models/<feature>_model.dart` (`Equatable`) + `models/<feature>_presentations_mapper.dart`.
+2. `cubit/<feature>_cubit.dart` + `cubit/<feature>_state.dart` (`part of`) — hoặc `bloc/` nếu có search debounce / load-more / concurrent events.
+   - **Kiểm tra:** tuyệt đối không import `flutter/material.dart`, `AppLocalization`, `SnackBarHelper`, `AppNavigator`.
+   - Lưu `errorMessage: failure.message` + `action` khi `left(failure)`.
+3. `components/<feature>_view.dart` + widget con đặc thù (tái sử dụng `lib/presentations/widgets/` và `AppSpacing.s*` / `AppColors` / `AppRadius`).
+4. `<feature>_screen.dart`: `BlocProvider` + `BlocConsumer`, xử lý `SnackBarHelper.error` với ưu tiên `AppStringUtils.nullIfBlank(state.errorMessage) ?? fallbackL10n`.
+
+### 5. L10n & Routing
+1. Thêm khóa vào cả `lib/l10n/intl_vi.arb` và `lib/l10n/intl_en.arb`, chạy:
+   ```bash
+   dart run intl_utils:generate
+   ```
+2. Khai báo route mới trong `lib/presentations/routes.dart`.
+
+### 6. Viết Test & Verify
+1. Tạo `test/<feature>/<feature>_cubit_test.dart` dùng `bloc_test` + `mocktail` (test success, API error message, và fallback `Failure(null)`).
+2. Chạy workflow `verify-quality-gate` để xác nhận `flutter analyze` và `flutter test` pass 100%.

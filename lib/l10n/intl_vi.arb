@@ -1,0 +1,39 @@
+{
+  "@@locale": "vi",
+  "appName": "Base App",
+  "retry": "Thử lại",
+  "cancel": "Hủy",
+  "save": "Lưu",
+  "confirm": "Xác nhận",
+  "loading": "Đang tải...",
+  "errorGeneric": "Đã xảy ra lỗi. Vui lòng thử lại.",
+  "snackbarSuccess": "Thành công",
+  "snackbarError": "Thất bại",
+  "snackbarWarning": "Cảnh báo",
+  "apiEnvironment": "Môi trường API: {environment}",
+  "@apiEnvironment": {
+    "placeholders": {
+      "environment": {
+        "type": "String"
+      }
+    }
+  },
+  "sampleModuleTitle": "Module mẫu",
+  "sampleModuleDescription": "Mẫu CRUD tối giản để dùng làm chuẩn cho module mới.",
+  "sampleModuleHint": "Retrofit + json_serializable + Either left/right",
+  "sampleItemsTitle": "Danh sách mẫu",
+  "sampleItemName": "Tên mục",
+  "sampleItemDescription": "Mô tả",
+  "sampleItemNameHint": "Nhập tên mục",
+  "sampleItemDescriptionHint": "Nhập mô tả ngắn",
+  "sampleCreate": "Tạo mới",
+  "sampleSave": "Lưu",
+  "sampleCancel": "Hủy",
+  "sampleRefresh": "Tải lại",
+  "sampleEmpty": "Chưa có dữ liệu mẫu",
+  "sampleCreated": "Tạo mục mẫu thành công",
+  "sampleLoaded": "Đã tải dữ liệu mẫu",
+  "sampleLoadError": "Không thể tải dữ liệu mẫu",
+  "sampleCreateError": "Không thể tạo mục mẫu",
+  "sampleRequired": "Vui lòng nhập tên mục"
+}
