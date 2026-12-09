@@ -17,6 +17,14 @@ Quy trình đấu nối một endpoint REST API mới theo chuẩn Retrofit + Cl
 
 ## Steps
 
+### 0. Sinh khung feature bằng Mason (nếu feature/module chưa tồn tại)
+- Trước khi tạo file tay cho một feature mới (kể cả chỉ triển khai trước tầng `domains` + `data`), kiểm tra `mason` (hoặc `$HOME/.pub-cache/bin/mason`) và brick `feature_clean_bloc` (`mason ls` / `mason ls -g`).
+- Nếu khả dụng, chạy:
+  ```bash
+  mason make feature_clean_bloc --name <feature_snake_case> --on-conflict skip
+  ```
+- Sau đó chỉnh sửa trực tiếp trên khung file vừa sinh ở các bước bên dưới thay vì tự tạo boilerplate bằng tay.
+
 ### 1. Khai báo Endpoint & Params
 - Thêm path vào `lib/data/data_source/remote/api_endpoints.dart`.
 - Thêm tên param dùng chung vào `lib/data/data_source/remote/hardcode_params.dart` (nếu có path/query param lặp lại).
