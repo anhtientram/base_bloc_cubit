@@ -1,0 +1,23 @@
+name: core_base
+description: Clean Architecture + BLoC/Cubit Flutter base (core package, DI, Retrofit, GoRouter, ScreenUtil, l10n, sample, .agents) overlaid onto a fresh Flutter project without touching Android/iOS namespaces.
+version: 0.1.0+1
+
+environment:
+  mason: ">=0.1.0 <0.2.0"
+
+vars:
+  project_name:
+    type: string
+    description: Dart package name in snake_case (must match pubspec.yaml name)
+    default: my_app
+    prompt: What is your project package name (snake_case)?
+  app_name:
+    type: string
+    description: Human-readable application display name
+    default: My App
+    prompt: What is your app display name?
+  run_pub_get:
+    type: boolean
+    description: Run flutter pub get in core/ and root after generation
+    default: true
+    prompt: Run flutter pub get automatically?

@@ -33,6 +33,7 @@ migrate_working_dir/
 /build/
 core/build/
 core/.dart_tool/
+bricks/**/.dart_tool/
 /coverage/
 
 # Symbolication related

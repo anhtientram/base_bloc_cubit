@@ -1,0 +1,5 @@
+bricks:
+  core_base:
+    path: bricks/core_base
+  feature_clean_bloc:
+    path: bricks/feature_clean_bloc

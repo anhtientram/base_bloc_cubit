@@ -1,0 +1,12 @@
+name: feature_clean_bloc
+description: Scaffolds a Clean Architecture + Cubit feature module (domains, data, presentations with screen/components/cubit/models, and bloc_test unit test).
+version: 0.1.0+1
+
+environment:
+  mason: ">=0.1.0 <0.2.0"
+
+vars:
+  name:
+    type: string
+    description: Feature name in snake_case (e.g. facebook_pages)
+    prompt: Feature name (snake_case)?

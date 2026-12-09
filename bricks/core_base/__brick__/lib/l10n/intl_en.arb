@@ -1,0 +1,39 @@
+{
+  "@@locale": "en",
+  "appName": "Base App",
+  "retry": "Retry",
+  "cancel": "Cancel",
+  "save": "Save",
+  "confirm": "Confirm",
+  "loading": "Loading...",
+  "errorGeneric": "Something went wrong. Please try again.",
+  "snackbarSuccess": "Success",
+  "snackbarError": "Error",
+  "snackbarWarning": "Warning",
+  "apiEnvironment": "API environment: {environment}",
+  "@apiEnvironment": {
+    "placeholders": {
+      "environment": {
+        "type": "String"
+      }
+    }
+  },
+  "sampleModuleTitle": "Sample module",
+  "sampleModuleDescription": "Minimal CRUD template to serve as a reference for new modules.",
+  "sampleModuleHint": "Retrofit + json_serializable + Either left/right",
+  "sampleItemsTitle": "Sample items",
+  "sampleItemName": "Item name",
+  "sampleItemDescription": "Description",
+  "sampleItemNameHint": "Enter item name",
+  "sampleItemDescriptionHint": "Enter short description",
+  "sampleCreate": "Create",
+  "sampleSave": "Save",
+  "sampleCancel": "Cancel",
+  "sampleRefresh": "Refresh",
+  "sampleEmpty": "No sample data yet",
+  "sampleCreated": "Sample item created",
+  "sampleLoaded": "Sample data loaded",
+  "sampleLoadError": "Failed to load sample data",
+  "sampleCreateError": "Failed to create sample item",
+  "sampleRequired": "Please enter an item name"
+}
