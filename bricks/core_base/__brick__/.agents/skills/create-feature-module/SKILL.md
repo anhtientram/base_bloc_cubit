@@ -17,6 +17,15 @@ Quy trình chuẩn để dựng một feature `<feature>` hoàn chỉnh (tham ch
 
 ## Steps
 
+### 0. Sinh khung tự động bằng Mason (Ưu tiên hàng đầu để tiết kiệm token & đồng nhất 100%)
+1. Kiểm tra `mason` (hoặc `$HOME/.pub-cache/bin/mason`) và brick `feature_clean_bloc` có sẵn chưa (`mason ls` hoặc `mason ls -g`).
+2. Nếu khả dụng, chạy 1 lệnh sau để sinh toàn bộ 15 file chuẩn (`domains`, `data`, `presentations` 4 phần, `test`):
+   ```bash
+   mason make feature_clean_bloc --name <feature_snake_case> --on-conflict skip
+   ```
+3. Sau khi Mason sinh xong khung: **bỏ qua việc tạo file tay** ở Bước 1, 2, 4; chỉ mở file vừa sinh để cập nhật trường dữ liệu, endpoint (`api_endpoints.dart`), đăng ký `*Api` vào `lib/core/di/remote_api_module.dart`, hoàn thiện UI/l10n/routes và chạy `build_runner`.
+4. Chỉ làm thủ công theo Bước 1–4 bên dưới nếu máy chưa cài `mason` hoặc chưa có brick `feature_clean_bloc`.
+
 ### 1. Tầng Domain (`lib/domains/`)
 1. Tạo `lib/domains/entities/<feature>/<feature>_entities.dart`: các entity & params thuần Dart (dùng `Equatable` nếu cần so sánh).
 2. Tạo `lib/domains/repositories/<feature>/<feature>_repository.dart`: `abstract interface class <Feature>Repository` trả về `AsyncEither<T>`.

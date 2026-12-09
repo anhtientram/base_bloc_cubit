@@ -31,7 +31,7 @@ Repository này là **project base chuẩn** để tái sử dụng cho nhiều 
 
 1. **Đọc ngữ cảnh & Rules:** Kiểm tra `AGENTS.md`, `.agents/rules/*.md` và module mẫu `sample` (`lib/**/sample/`).
 2. **Chọn đúng Skill theo loại việc** trong `.agents/skills/`:
-   - Tạo feature mới hoàn chỉnh → `create-feature-module`
+   - Tạo feature mới hoàn chỉnh → `create-feature-module` (**ưu tiên chạy `mason make feature_clean_bloc --name <feature>` trước** để sinh sẵn khung 15 file, tránh viết tay boilerplate)
    - Dựng màn hình từ design / Figma → `design-to-flutter-ui`
    - Đấu nối REST API mới → `integrate-rest-api`
    - Rà soát trước khi hoàn thành / commit → `verify-quality-gate`
@@ -41,6 +41,9 @@ Repository này là **project base chuẩn** để tái sử dụng cho nhiều 
 ## 4. Lệnh thường dùng
 
 ```bash
+# Sinh nhanh khung feature Clean Architecture + Cubit + Test (ưu tiên dùng khi tạo feature mới)
+mason make feature_clean_bloc --name <feature_snake_case>
+
 # Cài dependencies (chạy cho core trước nếu có sửa core/pubspec.yaml)
 cd core && flutter pub get && cd .. && flutter pub get
 

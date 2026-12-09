@@ -18,10 +18,8 @@ class AppLocalization {
   static AppLocalization? _current;
 
   static AppLocalization get current {
-    assert(
-      _current != null,
-      'No instance of AppLocalization was loaded. Try to initialize the AppLocalization delegate before accessing AppLocalization.current.',
-    );
+    assert(_current != null,
+        'No instance of AppLocalization was loaded. Try to initialize the AppLocalization delegate before accessing AppLocalization.current.');
     return _current!;
   }
 
@@ -43,10 +41,8 @@ class AppLocalization {
 
   static AppLocalization of(BuildContext context) {
     final instance = AppLocalization.maybeOf(context);
-    assert(
-      instance != null,
-      'No instance of AppLocalization present in the widget tree. Did you add AppLocalization.delegate in localizationsDelegates?',
-    );
+    assert(instance != null,
+        'No instance of AppLocalization present in the widget tree. Did you add AppLocalization.delegate in localizationsDelegates?');
     return instance!;
   }
 
@@ -56,32 +52,62 @@ class AppLocalization {
 
   /// `Base App`
   String get appName {
-    return Intl.message('Base App', name: 'appName', desc: '', args: []);
+    return Intl.message(
+      'Base App',
+      name: 'appName',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Retry`
   String get retry {
-    return Intl.message('Retry', name: 'retry', desc: '', args: []);
+    return Intl.message(
+      'Retry',
+      name: 'retry',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Cancel`
   String get cancel {
-    return Intl.message('Cancel', name: 'cancel', desc: '', args: []);
+    return Intl.message(
+      'Cancel',
+      name: 'cancel',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Save`
   String get save {
-    return Intl.message('Save', name: 'save', desc: '', args: []);
+    return Intl.message(
+      'Save',
+      name: 'save',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Confirm`
   String get confirm {
-    return Intl.message('Confirm', name: 'confirm', desc: '', args: []);
+    return Intl.message(
+      'Confirm',
+      name: 'confirm',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Loading...`
   String get loading {
-    return Intl.message('Loading...', name: 'loading', desc: '', args: []);
+    return Intl.message(
+      'Loading...',
+      name: 'loading',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Something went wrong. Please try again.`
@@ -96,17 +122,32 @@ class AppLocalization {
 
   /// `Success`
   String get snackbarSuccess {
-    return Intl.message('Success', name: 'snackbarSuccess', desc: '', args: []);
+    return Intl.message(
+      'Success',
+      name: 'snackbarSuccess',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Error`
   String get snackbarError {
-    return Intl.message('Error', name: 'snackbarError', desc: '', args: []);
+    return Intl.message(
+      'Error',
+      name: 'snackbarError',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Warning`
   String get snackbarWarning {
-    return Intl.message('Warning', name: 'snackbarWarning', desc: '', args: []);
+    return Intl.message(
+      'Warning',
+      name: 'snackbarWarning',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `API environment: {environment}`
@@ -201,22 +242,42 @@ class AppLocalization {
 
   /// `Create`
   String get sampleCreate {
-    return Intl.message('Create', name: 'sampleCreate', desc: '', args: []);
+    return Intl.message(
+      'Create',
+      name: 'sampleCreate',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Save`
   String get sampleSave {
-    return Intl.message('Save', name: 'sampleSave', desc: '', args: []);
+    return Intl.message(
+      'Save',
+      name: 'sampleSave',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Cancel`
   String get sampleCancel {
-    return Intl.message('Cancel', name: 'sampleCancel', desc: '', args: []);
+    return Intl.message(
+      'Cancel',
+      name: 'sampleCancel',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Refresh`
   String get sampleRefresh {
-    return Intl.message('Refresh', name: 'sampleRefresh', desc: '', args: []);
+    return Intl.message(
+      'Refresh',
+      name: 'sampleRefresh',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `No sample data yet`

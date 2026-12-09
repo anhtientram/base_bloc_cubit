@@ -24,50 +24,46 @@ class MessageLookup extends MessageLookupByLibrary {
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
-    "apiEnvironment": m0,
-    "appName": MessageLookupByLibrary.simpleMessage("Base App"),
-    "cancel": MessageLookupByLibrary.simpleMessage("Hủy"),
-    "confirm": MessageLookupByLibrary.simpleMessage("Xác nhận"),
-    "errorGeneric": MessageLookupByLibrary.simpleMessage(
-      "Đã xảy ra lỗi. Vui lòng thử lại.",
-    ),
-    "loading": MessageLookupByLibrary.simpleMessage("Đang tải..."),
-    "retry": MessageLookupByLibrary.simpleMessage("Thử lại"),
-    "sampleCancel": MessageLookupByLibrary.simpleMessage("Hủy"),
-    "sampleCreate": MessageLookupByLibrary.simpleMessage("Tạo mới"),
-    "sampleCreateError": MessageLookupByLibrary.simpleMessage(
-      "Không thể tạo mục mẫu",
-    ),
-    "sampleCreated": MessageLookupByLibrary.simpleMessage(
-      "Tạo mục mẫu thành công",
-    ),
-    "sampleEmpty": MessageLookupByLibrary.simpleMessage("Chưa có dữ liệu mẫu"),
-    "sampleItemDescription": MessageLookupByLibrary.simpleMessage("Mô tả"),
-    "sampleItemDescriptionHint": MessageLookupByLibrary.simpleMessage(
-      "Nhập mô tả ngắn",
-    ),
-    "sampleItemName": MessageLookupByLibrary.simpleMessage("Tên mục"),
-    "sampleItemNameHint": MessageLookupByLibrary.simpleMessage("Nhập tên mục"),
-    "sampleItemsTitle": MessageLookupByLibrary.simpleMessage("Danh sách mẫu"),
-    "sampleLoadError": MessageLookupByLibrary.simpleMessage(
-      "Không thể tải dữ liệu mẫu",
-    ),
-    "sampleLoaded": MessageLookupByLibrary.simpleMessage("Đã tải dữ liệu mẫu"),
-    "sampleModuleDescription": MessageLookupByLibrary.simpleMessage(
-      "Mẫu CRUD tối giản để dùng làm chuẩn cho module mới.",
-    ),
-    "sampleModuleHint": MessageLookupByLibrary.simpleMessage(
-      "Retrofit + json_serializable + Either left/right",
-    ),
-    "sampleModuleTitle": MessageLookupByLibrary.simpleMessage("Module mẫu"),
-    "sampleRefresh": MessageLookupByLibrary.simpleMessage("Tải lại"),
-    "sampleRequired": MessageLookupByLibrary.simpleMessage(
-      "Vui lòng nhập tên mục",
-    ),
-    "sampleSave": MessageLookupByLibrary.simpleMessage("Lưu"),
-    "save": MessageLookupByLibrary.simpleMessage("Lưu"),
-    "snackbarError": MessageLookupByLibrary.simpleMessage("Thất bại"),
-    "snackbarSuccess": MessageLookupByLibrary.simpleMessage("Thành công"),
-    "snackbarWarning": MessageLookupByLibrary.simpleMessage("Cảnh báo"),
-  };
+        "apiEnvironment": m0,
+        "appName": MessageLookupByLibrary.simpleMessage("Base App"),
+        "cancel": MessageLookupByLibrary.simpleMessage("Hủy"),
+        "confirm": MessageLookupByLibrary.simpleMessage("Xác nhận"),
+        "errorGeneric": MessageLookupByLibrary.simpleMessage(
+            "Đã xảy ra lỗi. Vui lòng thử lại."),
+        "loading": MessageLookupByLibrary.simpleMessage("Đang tải..."),
+        "retry": MessageLookupByLibrary.simpleMessage("Thử lại"),
+        "sampleCancel": MessageLookupByLibrary.simpleMessage("Hủy"),
+        "sampleCreate": MessageLookupByLibrary.simpleMessage("Tạo mới"),
+        "sampleCreateError":
+            MessageLookupByLibrary.simpleMessage("Không thể tạo mục mẫu"),
+        "sampleCreated":
+            MessageLookupByLibrary.simpleMessage("Tạo mục mẫu thành công"),
+        "sampleEmpty":
+            MessageLookupByLibrary.simpleMessage("Chưa có dữ liệu mẫu"),
+        "sampleItemDescription": MessageLookupByLibrary.simpleMessage("Mô tả"),
+        "sampleItemDescriptionHint":
+            MessageLookupByLibrary.simpleMessage("Nhập mô tả ngắn"),
+        "sampleItemName": MessageLookupByLibrary.simpleMessage("Tên mục"),
+        "sampleItemNameHint":
+            MessageLookupByLibrary.simpleMessage("Nhập tên mục"),
+        "sampleItemsTitle":
+            MessageLookupByLibrary.simpleMessage("Danh sách mẫu"),
+        "sampleLoadError":
+            MessageLookupByLibrary.simpleMessage("Không thể tải dữ liệu mẫu"),
+        "sampleLoaded":
+            MessageLookupByLibrary.simpleMessage("Đã tải dữ liệu mẫu"),
+        "sampleModuleDescription": MessageLookupByLibrary.simpleMessage(
+            "Mẫu CRUD tối giản để dùng làm chuẩn cho module mới."),
+        "sampleModuleHint": MessageLookupByLibrary.simpleMessage(
+            "Retrofit + json_serializable + Either left/right"),
+        "sampleModuleTitle": MessageLookupByLibrary.simpleMessage("Module mẫu"),
+        "sampleRefresh": MessageLookupByLibrary.simpleMessage("Tải lại"),
+        "sampleRequired":
+            MessageLookupByLibrary.simpleMessage("Vui lòng nhập tên mục"),
+        "sampleSave": MessageLookupByLibrary.simpleMessage("Lưu"),
+        "save": MessageLookupByLibrary.simpleMessage("Lưu"),
+        "snackbarError": MessageLookupByLibrary.simpleMessage("Thất bại"),
+        "snackbarSuccess": MessageLookupByLibrary.simpleMessage("Thành công"),
+        "snackbarWarning": MessageLookupByLibrary.simpleMessage("Cảnh báo")
+      };
 }
