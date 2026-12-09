@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
+import '../../../models/response/base_response.dart';
 import '../../../models/response/{{name.snakeCase()}}/{{name.snakeCase()}}_response.dart';
 
 part '{{name.snakeCase()}}_api.g.dart';
@@ -11,5 +12,5 @@ abstract class {{name.pascalCase()}}Api {
       _{{name.pascalCase()}}Api;
 
   @GET('/{{name.paramCase()}}')
-  Future<List<{{name.pascalCase()}}ItemResponse>> getItems();
+  Future<{{name.pascalCase()}}ListApiResponse> getItems();
 }

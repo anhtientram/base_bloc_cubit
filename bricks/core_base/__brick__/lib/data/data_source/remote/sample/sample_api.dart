@@ -1,9 +1,10 @@
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
-import '../api_endpoints.dart';
 import '../../../models/request/sample/sample_request.dart';
+import '../../../models/response/base_response.dart';
 import '../../../models/response/sample/sample_response.dart';
+import '../api_endpoints.dart';
 
 part 'sample_api.g.dart';
 
@@ -12,10 +13,10 @@ abstract class SampleApi {
   factory SampleApi(Dio dio, {String? baseUrl}) = _SampleApi;
 
   @GET(ApiEndpoints.sampleItems)
-  Future<List<SampleItemResponse>> getItems();
+  Future<SampleListApiResponse> getItems();
 
   @POST(ApiEndpoints.sampleItems)
-  Future<SampleItemResponse> createItem(
+  Future<SampleItemApiResponse> createItem(
     @Body() CreateSampleItemRequest request,
   );
 }

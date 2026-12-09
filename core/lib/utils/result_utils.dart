@@ -5,9 +5,6 @@ final class ResultUtils {
   const ResultUtils._();
 
   /// Executes a remote request and converts every failure to [Failure].
-  ///
-  /// Remote data sources should use this helper instead of repeating the same
-  /// Dio and unexpected-error handling in every method.
   static AsyncEither<T> guardRemote<T>(Future<T> Function() request) async {
     try {
       return right(await request());
@@ -16,21 +13,129 @@ final class ResultUtils {
     }
   }
 
-  /// Converts a transport or unexpected exception into the shared failure
+  /// Converts a transport or unexpected exception into the shared [Failure]
   /// type used by repositories and use cases.
   static Failure failureFrom(Object error) {
     if (error is DioException) {
-      final message = Result.messageFromDio(error) ?? error.message;
-      final normalizedMessage = message?.trim();
+      return _failureFromDio(error);
+    }
+
+    if (error is FormatException || error is TypeError) {
       return Failure(
-        normalizedMessage == null || normalizedMessage.isEmpty
-            ? null
-            : normalizedMessage,
+        null,
+        localErrorKind: LocalErrorKind.invalidResponse,
         cause: error,
       );
     }
 
     return Failure(null, cause: error);
+  }
+
+  static Failure _failureFromDio(DioException error) {
+    switch (error.type) {
+      case DioExceptionType.cancel:
+        return Failure(
+          null,
+          localErrorKind: LocalErrorKind.cancelled,
+          cause: error,
+        );
+      case DioExceptionType.connectionTimeout:
+      case DioExceptionType.sendTimeout:
+      case DioExceptionType.receiveTimeout:
+      case DioExceptionType.transformTimeout:
+        return Failure(
+          null,
+          localErrorKind: LocalErrorKind.timeout,
+          cause: error,
+        );
+      case DioExceptionType.connectionError:
+        return Failure(
+          null,
+          localErrorKind: LocalErrorKind.network,
+          cause: error,
+        );
+      case DioExceptionType.badCertificate:
+      case DioExceptionType.badResponse:
+      case DioExceptionType.unknown:
+        final response = error.response;
+        if (response == null) {
+          return Failure(
+            null,
+            localErrorKind: LocalErrorKind.network,
+            cause: error,
+          );
+        }
+
+        final httpStatus = response.statusCode;
+        final retryAfterSeconds = _parseRetryAfter(response.headers);
+        final data = response.data;
+
+        if (data is Map) {
+          final map = Map<String, dynamic>.from(data);
+          final rawError = map['error'];
+          if (rawError is Map) {
+            final errorMap = Map<String, dynamic>.from(rawError);
+            final bodyStatus = map['statusCode'] is int
+                ? map['statusCode'] as int
+                : int.tryParse(map['statusCode']?.toString() ?? '');
+            final rawDetails = errorMap['details'];
+            final message = _resolveMessageFromErrorMap(
+              rawMessage: errorMap['message']?.toString(),
+              rawDetails: rawDetails,
+            );
+            final codeText = errorMap['code']?.toString().trim();
+            return Failure(
+              message,
+              code: codeText == null || codeText.isEmpty ? null : codeText,
+              httpStatus: httpStatus ?? bodyStatus,
+              details: rawDetails,
+              requestId: map['requestId']?.toString(),
+              retryAfterSeconds: retryAfterSeconds,
+              cause: error,
+            );
+          }
+        }
+
+        final flatMessage = Result.messageFromDio(error);
+        final normalizedMessage = _normalizeNonEmpty(flatMessage);
+
+        return Failure(
+          normalizedMessage,
+          httpStatus: httpStatus,
+          retryAfterSeconds: retryAfterSeconds,
+          cause: error,
+        );
+    }
+  }
+
+  static String? _resolveMessageFromErrorMap({
+    required String? rawMessage,
+    required Object? rawDetails,
+  }) {
+    final normalized = _normalizeNonEmpty(rawMessage);
+    if (normalized != null) return normalized;
+    if (rawDetails is List) {
+      final joined = rawDetails
+          .map((item) => item?.toString().trim() ?? '')
+          .where((item) => item.isNotEmpty && item.toLowerCase() != 'null')
+          .join(', ');
+      if (joined.isNotEmpty) return joined;
+    }
+    return null;
+  }
+
+  static int? _parseRetryAfter(Headers headers) {
+    final raw = headers.value('retry-after')?.trim();
+    if (raw == null || raw.isEmpty) return null;
+    return int.tryParse(raw);
+  }
+
+  static String? _normalizeNonEmpty(String? value) {
+    final trimmed = value?.trim();
+    if (trimmed == null || trimmed.isEmpty || trimmed.toLowerCase() == 'null') {
+      return null;
+    }
+    return trimmed;
   }
 }
 
@@ -68,18 +173,44 @@ class Result<T> {
     return trimmed;
   }
 
+  static bool _looksLikeHtml(String text) {
+    final lower = text.trimLeft().toLowerCase();
+    return lower.startsWith('<') ||
+        lower.contains('<!doctype') ||
+        lower.contains('<html');
+  }
+
   /// Reads API error text from Dio response body.
-  /// Supports the API's `message`, `msg`, and `errors` fields without
-  /// exposing the complete response JSON to the UI.
+  /// Supports the BE `{ error: { message, details } }` envelope as well as
+  /// legacy flat `message`, `msg`, and `errors` fields without exposing HTML
+  /// gateway pages or raw JSON to the UI.
   static String? messageFromDio(DioException e) {
     final data = e.response?.data;
 
     if (data is String) {
+      if (_looksLikeHtml(data)) return null;
       final normalized = _normalizeErrorMessage(data);
       return normalized.isEmpty ? null : normalized;
     }
 
     if (data is Map) {
+      final nestedError = data['error'];
+      if (nestedError is Map) {
+        final nestedMsg = nestedError['message'];
+        if (nestedMsg is String) {
+          final normalized = _normalizeErrorMessage(nestedMsg);
+          if (normalized.isNotEmpty) return normalized;
+        }
+        final nestedDetails = nestedError['details'];
+        if (nestedDetails is List && nestedDetails.isNotEmpty) {
+          final joined = nestedDetails
+              .map((item) => item?.toString().trim() ?? '')
+              .where((item) => item.isNotEmpty && item.toLowerCase() != 'null')
+              .join(', ');
+          if (joined.isNotEmpty) return joined;
+        }
+      }
+
       final message = data['message'];
       if (message is String) {
         final normalized = _normalizeErrorMessage(message);
@@ -110,9 +241,8 @@ class Result<T> {
         if (normalized.isNotEmpty) return normalized;
       }
 
-      final errorField = data['error'];
-      if (errorField is String) {
-        final normalized = _normalizeErrorMessage(errorField);
+      if (nestedError is String) {
+        final normalized = _normalizeErrorMessage(nestedError);
         if (normalized.isNotEmpty) return normalized;
       }
     }

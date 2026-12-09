@@ -24,17 +24,18 @@ Quy trình đấu nối một endpoint REST API mới theo chuẩn Retrofit + Cl
 ### 2. Tạo Request / Response DTO (`lib/data/models/`)
 - Đặt trong `lib/data/models/request/<feature>/` và `lib/data/models/response/<feature>/` để khớp `build.yaml`.
 - Gắn `@JsonSerializable()`, khai báo `part '<file>.g.dart';`, `fromJson` & `toJson`.
+- Import `../base_response.dart` và khai báo typedef bọc bởi `BaseResponse` (ví dụ `typedef <Feature>ApiResponse = BaseResponse<Object?>;`, `typedef <Feature>ListApiResponse = BaseResponse<List<<Feature>ItemResponse>>;`, `typedef <Feature>PageApiResponse = BaseResponse<PageData<<Feature>ItemResponse>>;`).
 - Chỉ dùng `DTO` ở tầng `data`, không đưa vào `domains` hoặc `presentations`.
 
 ### 3. Tạo Retrofit API & Đăng ký DI
 - Tạo `lib/data/data_source/remote/<feature>/<feature>_api.dart` (tên file kết thúc bằng `_api.dart` để khớp `build.yaml`) với `@RestApi()`.
+- **Lưu ý bắt buộc:** `*_api.dart` phải import `../../../models/response/base_response.dart` vì file `.g.dart` là `part of` sẽ sinh `BaseResponse<T>.fromJson(...)`.
 - Đăng ký getter `@lazySingleton` trong `lib/core/di/remote_api_module.dart`.
 
 ### 4. Tạo RemoteDataSource & Bảo vệ lỗi API
 - Tạo `<feature>_remote_data_source.dart` với `@lazySingleton`.
-- Bọc mọi method bằng `ResultUtils.guardRemote(() => _api.xxx())`:
-  - `ResultUtils` tự trích `message` / `errors` / `msg` / `error` từ response lỗi của API.
-  - Nếu endpoint có format lỗi riêng đặc thù, mở rộng parser tại tầng Data/Helper, giữ nguyên `Failure(apiMessage, cause: error)`.
+- Bọc mọi method qua `ApiResponseGuard.run` (nếu `data` có thể `null`) hoặc `ApiResponseGuard.runRequired` (nếu bắt buộc có `data`):
+  - Tự validate `success == true`, unwrap `data`, và chuyển lỗi BE (`error.code`, `error.message`, `error.details`, `requestId`, `httpStatus`) hoặc lỗi transport (`LocalErrorKind`) thành `Failure`.
 
 ### 5. Mapper, Repository & UseCase
 - Tạo/cập nhật `lib/data/mapper/<feature>/<feature>_mapper.dart` (DTO → Entity, Params → Request DTO).

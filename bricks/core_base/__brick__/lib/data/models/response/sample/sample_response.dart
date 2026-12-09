@@ -1,6 +1,13 @@
 import 'package:json_annotation/json_annotation.dart';
 
+import '../base_response.dart';
+
 part 'sample_response.g.dart';
+
+typedef SampleApiResponse = BaseResponse<Object?>;
+typedef SampleItemApiResponse = BaseResponse<SampleItemResponse>;
+typedef SampleListApiResponse = BaseResponse<List<SampleItemResponse>>;
+typedef SamplePageApiResponse = BaseResponse<PageData<SampleItemResponse>>;
 
 @JsonSerializable()
 class SampleItemResponse {

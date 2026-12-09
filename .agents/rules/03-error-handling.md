@@ -12,15 +12,17 @@ Không bao giờ tự ý ghi đè message có ý nghĩa từ server bằng câu 
 
 ## 2. Trách nhiệm xử lý lỗi theo từng tầng
 
-### Tầng Data (`RemoteDataSource`)
-- Mọi lời gọi Retrofit API **bắt buộc** bọc qua `ResultUtils.guardRemote(() => _api.xxx())`:
-  ```dart
-  AsyncEither<SampleItemResponse> createItem(CreateSampleItemRequest request) =>
-      ResultUtils.guardRemote(() => _api.createItem(request));
-  ```
-- `ResultUtils.failureFrom(error)` đã trích xuất theo thứ tự ưu tiên từ `DioException.response?.data`: `message` (String hoặc List) → `errors` → `msg` → `error` → `DioException.message`.
-- Nếu `failure.message` rỗng hoặc `"null"`, `ResultUtils` trả về `Failure(null, cause: error)` để tầng UI tự fallback.
-- Nếu dự án có bảng mã lỗi (`errorCode` từ server cần map sang i18n), mở rộng bằng helper mapping ở tầng UI (`core/helpers/`), không map bằng `AppLocalization` trong Data hay Cubit.
+### Tầng Data (`RemoteDataSource`) & Base Response Contract
+- Toàn bộ endpoint JSON nghiệp vụ dùng envelope chuẩn `@JsonSerializable(genericArgumentFactories: true)` trong `lib/data/models/response/base_response.dart` và `pagination_meta_response.dart`:
+  - Thành công: `{ "success": true, "data": T | null, "timestamp": "..." }`. Giá trị `null`, `false`, `0`, `""`, `[]` trong `data` **không** tự mang nghĩa lỗi.
+  - Phân trang (khi dùng `data.items` + `data.meta`): dùng `PageData<T>` và `PageMeta`.
+  - Action chỉ trả message: dùng `MessageData` hoặc `BaseResponse<Object?>`.
+  - Lỗi: `{ "success": false, "statusCode": 4xx/5xx, "error": { "code": "...", "message": "...", "details": ... }, "timestamp": "...", "requestId": "..."? }`.
+- Trong `RemoteDataSource`:
+  - Dùng `ApiResponseGuard.run(() => _api.xxx())` (`AsyncEither<T?>`) cho endpoint cho phép `data: null` (VD: DELETE/POST chỉ báo `success: true`).
+  - Dùng `ApiResponseGuard.runRequired(() => _api.xxx())` (`AsyncEither<T>`) cho endpoint bắt buộc có payload (`data != null`); không coi `false`, `0`, `""`, `[]` là lỗi.
+  - Chỉ dùng `ResultUtils.guardRemote(...)` cho endpoint không bọc `BaseResponse`.
+- `ResultUtils.failureFrom(error)` giữ nguyên đầy đủ: `message`, `code` (`error.code`), `httpStatus` (null khi chưa nhận HTTP response — không dùng HTTP `0`), `details` (hỗ trợ List/Map/primitive, đọc chuỗi validation qua `failure.detailMessages`), `requestId`, `retryAfterSeconds` (`Retry-After`), `localErrorKind` (`network`, `timeout`, `cancelled`, `invalidResponse`), và tự loại bỏ HTML gateway body (502/503/504) để không lộ HTML lên UI.
 
 ### Tầng Domain (`Repository` & `UseCase`)
 - Truyền nguyên vẹn `AsyncEither<T>` (`Either<Failure, T>`). Không bắt try/catch rồi nuốt lỗi, không format text UI.

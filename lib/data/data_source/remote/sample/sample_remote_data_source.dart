@@ -3,6 +3,7 @@ import 'package:injectable/injectable.dart';
 
 import '../../../models/request/sample/sample_request.dart';
 import '../../../models/response/sample/sample_response.dart';
+import '../api_response_guard.dart';
 import 'sample_api.dart';
 
 @lazySingleton
@@ -12,8 +13,8 @@ class SampleRemoteDataSource {
   final SampleApi _api;
 
   AsyncEither<List<SampleItemResponse>> getItems() =>
-      ResultUtils.guardRemote(_api.getItems);
+      ApiResponseGuard.runRequired(_api.getItems);
 
   AsyncEither<SampleItemResponse> createItem(CreateSampleItemRequest request) =>
-      ResultUtils.guardRemote(() => _api.createItem(request));
+      ApiResponseGuard.runRequired(() => _api.createItem(request));
 }
