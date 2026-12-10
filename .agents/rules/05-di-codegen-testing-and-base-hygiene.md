@@ -17,7 +17,9 @@ summary: Quy tắc DI (get_it/injectable), tối ưu build_runner, yêu cầu te
 - Đặt file đúng vị trí để khớp `build.yaml` (giúp `build_runner` chạy nhanh):
   - `@JsonSerializable()` → đặt trong `lib/data/models/**.dart`.
   - `@RestApi()` → đặt trong `lib/data/data_source/remote/**_api.dart`.
-- Sau khi thêm/sửa `@JsonSerializable`, `@RestApi`, `@injectable`/`@lazySingleton`, hoặc `.arb`:
+  - `@TypedGoRoute(...)` → đặt trong `lib/presentations/routes.dart` (hoặc `lib/presentations/routes/**.dart`), kế thừa `AppRouteData with $<RouteName>`, điều hướng qua `AppNavigator`.
+- Lưu ý dependency trên Dart SDK `3.12.x`: `go_router_builder: ^4.5.0` cần pin `source_helper: '>=1.3.4 <1.4.0'` trong `dev_dependencies` để tránh xung đột `ExecutableElementExtension.qualifiedName` với `source_helper >=1.4.0` (có thể bỏ pin khi nâng lên Dart SDK `>=3.13.0` và `go_router_builder >=4.5.2`).
+- Sau khi thêm/sửa `@JsonSerializable`, `@RestApi`, `@TypedGoRoute`, `@injectable`/`@lazySingleton`, hoặc `.arb`:
   ```bash
   dart run intl_utils:generate
   dart run build_runner build --delete-conflicting-outputs

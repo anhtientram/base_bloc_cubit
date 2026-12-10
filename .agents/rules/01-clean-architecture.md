@@ -45,7 +45,7 @@ lib/
 └── presentations/
     ├── pages/<feature>/            # screen, components, cubit|bloc, models
     ├── widgets/                    # Shared customizable UI widgets
-    └── routes.dart                 # Routes enum + GoRouter + AppNavigator
+    └── routes.dart                 # Typed GoRouter routes (@TypedGoRoute / AppRouteData) + AppNavigator (gen routes.g.dart)
 ```
 
 ## 2. Chiều phụ thuộc bắt buộc

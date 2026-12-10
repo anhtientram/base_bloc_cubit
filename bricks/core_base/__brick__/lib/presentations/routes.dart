@@ -3,23 +3,29 @@ import 'package:go_router/go_router.dart';
 
 import 'pages/sample/sample_screen.dart';
 
-enum Routes {
-  sample('/');
+part 'routes.g.dart';
 
-  const Routes(this.path);
-  final String path;
+abstract class AppRouteData extends GoRouteData {
+  const AppRouteData();
+
+  @override
+  String get location;
+}
+
+@TypedGoRoute<SampleRoute>(path: '/')
+class SampleRoute extends AppRouteData with $SampleRoute {
+  const SampleRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const SampleScreen();
 }
 
 final class _RouteConfig {
   static final GoRouter router = GoRouter(
     navigatorKey: AppNavigator.navigatorKey,
-    initialLocation: Routes.sample.path,
-    routes: [
-      GoRoute(
-        path: Routes.sample.path,
-        builder: (_, _) => const SampleScreen(),
-      ),
-    ],
+    initialLocation: const SampleRoute().location,
+    routes: $appRoutes,
   );
 }
 
@@ -28,18 +34,14 @@ final class AppNavigator {
 
   static final navigatorKey = GlobalKey<NavigatorState>();
   static final GoRouter router = _RouteConfig.router;
-  static String get initialRoute => Routes.sample.path;
+  static String get initialRoute => const SampleRoute().location;
 
-  static void go(Routes route, [Object? arguments]) =>
-      router.go(route.path, extra: arguments);
+  static void go(AppRouteData route) => router.go(route.location);
 
-  static Future<T?> push<T extends Object?>(
-    Routes route, [
-    Object? arguments,
-  ]) => router.push<T>(route.path, extra: arguments);
+  static Future<T?> push<T extends Object?>(AppRouteData route) =>
+      router.push<T>(route.location);
 
-  static void replace(Routes route, [Object? arguments]) =>
-      router.replace(route.path, extra: arguments);
+  static void replace(AppRouteData route) => router.replace(route.location);
 
   static void goNamed(String path, [Object? arguments]) =>
       router.go(path, extra: arguments);
@@ -52,8 +54,7 @@ final class AppNavigator {
   static void replaceNamed(String path, [Object? arguments]) =>
       router.replace(path, extra: arguments);
 
-  static void pushAndRemoveUntil(Routes route, [Object? arguments]) =>
-      go(route, arguments);
+  static void pushAndRemoveUntil(AppRouteData route) => go(route);
 
   static bool canPop() => router.canPop();
 
@@ -63,7 +64,7 @@ final class AppNavigator {
     if (canPop()) {
       pop<T>(result);
     } else {
-      go(Routes.sample);
+      go(const SampleRoute());
     }
   }
 }

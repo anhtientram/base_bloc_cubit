@@ -44,4 +44,4 @@ Khi tạo feature mới trong dự án:
 mason make feature_clean_bloc --name facebook_pages
 ```
 
-Sau khi tạo feature mới, nhớ đăng ký `*Api` trong `lib/core/di/remote_api_module.dart`, thêm route trong `lib/presentations/routes.dart`, và chạy `dart run build_runner build --delete-conflicting-outputs`.
+Sau khi tạo feature mới, hook `post_gen.dart` của `feature_clean_bloc` sẽ tự động đăng ký `*Api` vào `lib/core/di/remote_api_module.dart` và thêm `@TypedGoRoute` kế thừa `AppRouteData` vào `lib/presentations/routes.dart`. Bạn chỉ cần tùy chỉnh path/params (nếu có) rồi chạy `dart run build_runner build --delete-conflicting-outputs`.

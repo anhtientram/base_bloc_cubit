@@ -7,6 +7,10 @@ targets:
       retrofit_generator:
         generate_for:
           - lib/data/data_source/remote/**_api.dart
+      go_router_builder:
+        generate_for:
+          - lib/presentations/routes.dart
+          - lib/presentations/routes/**.dart
       injectable_generator:injectable_builder:
         generate_for:
           - lib/**.dart

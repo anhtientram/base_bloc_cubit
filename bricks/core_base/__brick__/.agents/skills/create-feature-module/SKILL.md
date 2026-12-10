@@ -59,7 +59,7 @@ Tạo đủ 4 thư mục/file:
    ```bash
    dart run intl_utils:generate
    ```
-2. Khai báo route mới trong `lib/presentations/routes.dart`.
+2. Khai báo route mới bằng `@TypedGoRoute<...>(path: ...)` kế thừa `AppRouteData with $<RouteName>` trong `lib/presentations/routes.dart` (nếu tạo từ `mason make feature_clean_bloc`, hook `post_gen.dart` đã tự chèn sẵn route mặc định — chỉ cần sửa `path`/params nếu cần), sau đó chạy `dart run build_runner build --delete-conflicting-outputs`.
 
 ### 6. Viết Test & Verify
 1. Tạo `test/<feature>/<feature>_cubit_test.dart` dùng `bloc_test` + `mocktail` (test success, API error message, và fallback `Failure(null)`).

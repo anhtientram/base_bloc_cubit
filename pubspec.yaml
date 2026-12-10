@@ -43,6 +43,10 @@ dev_dependencies:
   injectable_generator: ^3.1.3
   bloc_test: ^10.0.0
   mocktail: ^1.0.5
+  go_router_builder: ^4.5.0
+  # Workaround: go_router_builder 4.5.0 conflicts with source_helper >=1.4.0 (qualifiedName).
+  # Remove once Dart SDK >=3.13.0 and go_router_builder >=4.5.2.
+  source_helper: '>=1.3.4 <1.4.0'
 
 flutter:
   uses-material-design: true
