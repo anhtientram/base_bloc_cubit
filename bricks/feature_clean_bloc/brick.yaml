@@ -1,5 +1,5 @@
 name: feature_clean_bloc
-description: Scaffolds a Clean Architecture + Cubit feature module (domains, data, presentations with screen/components/cubit/models, and bloc_test unit test).
+description: Scaffolds a Clean Architecture + Cubit feature module (domains, data, presentations with screen/components/widgets/cubit/models, and bloc_test unit test).
 version: 0.1.0+1
 
 environment:

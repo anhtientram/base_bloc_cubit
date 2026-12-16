@@ -29,7 +29,7 @@ Phân loại từng khối UI trên màn hình design theo 4 mức ưu tiên:
 1. **Dùng lại nguyên bản:** Widget trong `lib/presentations/widgets/` đáp ứng đủ.
 2. **Mở rộng widget có sẵn:** Thêm optional parameter (ví dụ `prefixIcon`, `borderColor`, `padding`, `trailing`) vào widget sẵn có mà không phá chỗ gọi cũ.
 3. **Tạo shared widget mới trong `lib/presentations/widgets/`:** Component dùng chung từ 2 màn hình trở lên (ví dụ: badge trạng thái, filter bar, bottom sheet picker, empty/error card).
-4. **Tạo component nội bộ trong `pages/<feature>/components/`:** Chỉ dành cho layout gắn chặt với màn hình hiện tại.
+4. **Tạo widget nội bộ trong `pages/<feature>/components/widgets/`:** Dành cho các widget con nhỏ gắn chặt với nghiệp vụ riêng của module hiện tại (còn `components/<feature>_view.dart` giữ bố cục màn hình).
 
 ### 3. Kiểm tra Hợp đồng Tùy biến cho Shared Widget mới/mở rộng
 Trước khi tạo hoặc sửa widget trong `lib/presentations/widgets/`, đảm bảo:
@@ -46,7 +46,7 @@ Trước khi tạo hoặc sửa widget trong `lib/presentations/widgets/`, đả
 ### 5. Triển khai tách tầng đúng chuẩn
 - `models/`: UI model + presentation mapper.
 - `cubit/` (hoặc `bloc/`): chỉ quản lý state & dữ liệu; **không** chứa `BuildContext`, `Widget`, `AppLocalization`.
-- `components/<feature>_view.dart`: xử lý đủ 4 trạng thái (`loading`, `empty`, `error` + retry, `content`).
+- `components/<feature>_view.dart`: xử lý đủ 4 trạng thái (`loading`, `empty`, `error` + retry, `content`), ghép các widget con nhỏ đặt trong `components/widgets/`.
 - `<feature>_screen.dart`: `BlocProvider`, `BlocConsumer` (`SnackBarHelper`, dialogs, navigation, fallback message).
 
 ### 6. Kiểm tra

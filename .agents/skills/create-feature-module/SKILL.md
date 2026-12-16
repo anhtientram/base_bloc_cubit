@@ -19,7 +19,7 @@ Quy trình chuẩn để dựng một feature `<feature>` hoàn chỉnh (tham ch
 
 ### 0. Sinh khung tự động bằng Mason (Ưu tiên hàng đầu để tiết kiệm token & đồng nhất 100%)
 1. Kiểm tra `mason` (hoặc `$HOME/.pub-cache/bin/mason`) và brick `feature_clean_bloc` có sẵn chưa (`mason ls` hoặc `mason ls -g`).
-2. Nếu khả dụng, chạy 1 lệnh sau để sinh toàn bộ 16 file chuẩn (`domains` gồm `enums` + `entities` + `repository` + `usecase`, `data`, `presentations` 4 phần, `test`):
+2. Nếu khả dụng, chạy 1 lệnh sau để sinh toàn bộ 17 file chuẩn (`domains` gồm `enums` + `entities` + `repository` + `usecase`, `data`, `presentations` 4 phần kèm `components/widgets/`, `test`):
    ```bash
    mason make feature_clean_bloc --name <feature_snake_case> --on-conflict skip
    ```
@@ -51,7 +51,7 @@ Tạo đủ 4 thư mục/file:
 2. `cubit/<feature>_cubit.dart` + `cubit/<feature>_state.dart` (`part of`) — hoặc `bloc/` nếu có search debounce / load-more / concurrent events.
    - **Kiểm tra:** tuyệt đối không import `flutter/material.dart`, `AppLocalization`, `SnackBarHelper`, `AppNavigator`.
    - Lưu `errorMessage: failure.message` + `action` khi `left(failure)`.
-3. `components/<feature>_view.dart` + widget con đặc thù (tái sử dụng `lib/presentations/widgets/` và `AppSpacing.s*` / `AppColors` / `AppRadius`).
+3. `components/<feature>_view.dart` (bố cục chính) + `components/widgets/` (các widget con nhỏ của riêng module, ví dụ `<feature>_item_card.dart`; tái sử dụng `lib/presentations/widgets/` và `AppSpacing.s*` / `AppColors` / `AppRadius`).
 4. `<feature>_screen.dart`: `BlocProvider` + `BlocConsumer`, xử lý `SnackBarHelper.error` với ưu tiên `AppStringUtils.nullIfBlank(state.errorMessage) ?? fallbackL10n`.
 
 ### 5. L10n & Routing

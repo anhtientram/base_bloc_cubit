@@ -13,7 +13,8 @@ lib/presentations/pages/<feature>/
 ├── <feature>_screen.dart                 # Điều phối BlocProvider, BlocConsumer/Listener, Dialog, Navigation
 ├── components/                           # Widget hiển thị thuần UI (stateless ưu tiên)
 │   ├── <feature>_view.dart               # Layout chính nhận state fields + callbacks
-│   └── ...                               # Các widget con đặc thù chỉ dùng cho feature này
+│   └── widgets/                          # Các widget con nhỏ, chỉ phục vụ riêng cho module này
+│       └── <feature>_item_card.dart      # Ví dụ: card item, badge, header, filter chip, dialog riêng của module
 ├── cubit/                                # (hoặc bloc/) State management thuần logic
 │   ├── <feature>_cubit.dart
 │   └── <feature>_state.dart              # part of '<feature>_cubit.dart'
@@ -29,7 +30,7 @@ lib/presentations/pages/<feature>/
 |---|---|---|
 | **Cubit / Bloc** | Gọi UseCase; map `Entity -> UI Model`; quản lý `status`, `action`, dữ liệu, `errorMessage` (raw từ API/Failure). | Import `flutter/material.dart`, `flutter/widgets.dart`, `BuildContext`, `Widget`, `AppLocalization`, `SnackBarHelper`, `AppNavigator`, `WidgetUtils`. |
 | **Screen** (`*_screen.dart`) | Tạo `BlocProvider` (`getIt<...>()` hoặc nhận override để test); `BlocConsumer`/`BlocListener` xử lý SnackBar, Loading overlay, Dialog, Navigate; resolve text đa ngôn ngữ (`AppLocalization`). | Vẽ cả layout lớn trực tiếp trong `Screen`; chứa logic gọi API hay parse JSON. |
-| **View / Components** (`components/`) | Nhận dữ liệu thuần (`status`, `items`, `model`) và `VoidCallback`/`ValueChanged` từ `Screen`; dùng `AppLocalization`, `AppSpacing`, `AppColors`, `AppTextStyle`, shared widgets. | Gọi `getIt`, gọi `UseCase`/`Repository`, hoặc giữ logic nghiệp vụ phức tạp. |
+| **View / Components** (`components/` & `components/widgets/`) | `<feature>_view.dart` dựng bố cục chính của màn hình; `components/widgets/` tách các widget con nhỏ đặc thù riêng của module (item card, section header, status pill, filter bar...). Nhận dữ liệu thuần (`status`, `items`, `model`) và `VoidCallback`/`ValueChanged` từ `Screen`; dùng `AppLocalization`, `AppSpacing`, `AppColors`, `AppTextStyle`, shared widgets. | Gọi `getIt`, gọi `UseCase`/`Repository`, hoặc giữ logic nghiệp vụ phức tạp. |
 | **Presentation Models** (`models/`) | Chứa class `Equatable` phục vụ hiển thị/form + `<feature>_presentations_mapper.dart` + `<feature>_localization.dart` (map domain enum sang nhãn l10n/badge UI). | Dùng trực tiếp `Response DTO` (`@JsonSerializable`) làm UI model. |
 
 ## 3. Chọn `Cubit` hay `Bloc`

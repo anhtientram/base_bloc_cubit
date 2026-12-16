@@ -1,12 +1,11 @@
 import 'package:core/core.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/themes/app_colors.dart';
 import '../../../../l10n/gen/l10n.dart';
-import '../../../widgets/app_card.dart';
 import '../../../widgets/app_state_view.dart';
 import '../cubit/{{name.snakeCase()}}_cubit.dart';
 import '../models/{{name.snakeCase()}}_model.dart';
+import 'widgets/{{name.snakeCase()}}_item_card.dart';
 
 class {{name.pascalCase()}}View extends StatelessWidget {
   const {{name.pascalCase()}}View({
@@ -64,40 +63,13 @@ class {{name.pascalCase()}}View extends StatelessWidget {
                 sliver: SliverList.separated(
                   itemCount: items.length,
                   itemBuilder: (context, index) =>
-                      _{{name.pascalCase()}}ItemCard(item: items[index]),
+                      {{name.pascalCase()}}ItemCard(item: items[index]),
                   separatorBuilder: (_, _) =>
                       SizedBox(height: AppSpacing.s8.h),
                 ),
               ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _{{name.pascalCase()}}ItemCard extends StatelessWidget {
-  const _{{name.pascalCase()}}ItemCard({required this.item});
-
-  final {{name.pascalCase()}}ItemModel item;
-
-  @override
-  Widget build(BuildContext context) {
-    return AppCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(item.title, style: Theme.of(context).textTheme.titleMedium),
-          if (item.subtitle != null) ...[
-            SizedBox(height: AppSpacing.s4.h),
-            Text(
-              item.subtitle!,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: AppColors.textSecondary,
-              ),
-            ),
-          ],
-        ],
       ),
     );
   }

@@ -17,7 +17,7 @@ Repository này là **project base chuẩn** để tái sử dụng cho nhiều 
 ## 2. 11 Quy tắc bất di bất dịch
 
 1. **Đúng tầng Clean Architecture:** `domains` thuần Dart; `data` phụ thuộc `domains`; `presentations` phụ thuộc `domains`, **cấm** import `data/models`, `data/data_source` hay `Dio`/`Retrofit` trực tiếp vào UI hoặc Cubit/Bloc. Trong `lib/domains/entities/<feature>/`, luôn tách riêng file enum (`<feature>_enums.dart`, có thể `export` kèm từ `<feature>_entities.dart`) để `Mapper` (tầng `data`) và `UI Model` / `Components` (tầng `presentations`) dùng chung trực tiếp; đặt tên class Entity ở **số ít** (`*Entity`, ví dụ `SampleItemEntity`, `AuthUserEntity`), còn tên file giữ số nhiều (`<feature>_entities.dart`, `<feature>_enums.dart`, `<feature>_params.dart`) khi gom nhiều class cùng loại. (Xem `.agents/rules/01-clean-architecture.md`)
-2. **Tách 4 phần trong `presentations/pages/<feature>/`:** Bắt buộc tách `<feature>_screen.dart`, `components/`, `cubit/` (hoặc `bloc/`), và `models/`. (Xem `.agents/rules/02-presentation-bloc-cubit.md`)
+2. **Tách 4 phần trong `presentations/pages/<feature>/`:** Bắt buộc tách `<feature>_screen.dart`, `components/` (gồm `<feature>_view.dart` và `components/widgets/` cho các widget con nhỏ của riêng module), `cubit/` (hoặc `bloc/`), và `models/`. (Xem `.agents/rules/02-presentation-bloc-cubit.md`)
 3. **Cubit/Bloc tuyệt đối không chứa UI/ngôn ngữ:** Không import `flutter/material.dart`, `BuildContext`, `Widget`, `AppLocalization`, `SnackBarHelper`, `AppNavigator`, hay `WidgetUtils` trong `cubit/` hoặc `bloc/`.
 4. **Ưu tiên lỗi API → Fallback custom ở UI:** `RemoteDataSource` dùng `ApiResponseGuard.run` / `ApiResponseGuard.runRequired` cho endpoint bọc `BaseResponse<T>` (và `ResultUtils.guardRemote` cho endpoint không bọc) để giữ `message` từ API; Cubit giữ nguyên `failure.message`; Screen/View hiển thị `AppStringUtils.nullIfBlank(state.errorMessage) ?? fallbackL10n`. (Xem `.agents/rules/03-error-handling.md`)
 5. **Audit dùng chung trước khi code UI:** Khi nhận thiết kế (Figma/ảnh), luôn kiểm tra `lib/presentations/widgets/`, `lib/core/themes/` và `core/lib/utils/` trước để tái sử dụng hoặc mở rộng widget có sẵn. (Xem `.agents/rules/04-ui-reuse-and-customizable-widgets.md`)
@@ -32,7 +32,7 @@ Repository này là **project base chuẩn** để tái sử dụng cho nhiều 
 
 1. **Đọc ngữ cảnh & Rules:** Kiểm tra `AGENTS.md`, `.agents/rules/*.md` và module mẫu `sample` (`lib/**/sample/`).
 2. **Chọn đúng Skill theo loại việc** trong `.agents/skills/`:
-   - Tạo feature mới hoàn chỉnh → `create-feature-module` (**ưu tiên chạy `mason make feature_clean_bloc --name <feature>` trước** để sinh sẵn khung 16 file, tránh viết tay boilerplate)
+   - Tạo feature mới hoàn chỉnh → `create-feature-module` (**ưu tiên chạy `mason make feature_clean_bloc --name <feature>` trước** để sinh sẵn khung 17 file gồm cả `components/widgets/`, tránh viết tay boilerplate)
    - Dựng màn hình từ design / Figma → `design-to-flutter-ui`
    - Đấu nối REST API mới → `integrate-rest-api`
    - Rà soát trước khi hoàn thành / commit → `verify-quality-gate`

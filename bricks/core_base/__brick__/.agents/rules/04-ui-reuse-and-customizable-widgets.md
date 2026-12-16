@@ -15,7 +15,7 @@ Khi nhận thiết kế mới (ảnh màn hình, Figma, mô tả UI), **bắt bu
 1. **Dùng lại ngay** widget có sẵn nếu đã đáp ứng.
 2. **Mở rộng widget có sẵn** bằng optional parameters (giữ backward-compatible) nếu thiếu vài thuộc tính hiển thị.
 3. **Tạo mới trong `lib/presentations/widgets/`** nếu component có khả năng dùng lại ở >= 2 màn hình hoặc mang tính hệ thống (badge, bottom sheet, filter bar, empty state...).
-4. **Đặt trong `pages/<feature>/components/`** chỉ khi widget gắn chặt với nghiệp vụ riêng của màn hình đó.
+4. **Đặt trong `pages/<feature>/components/widgets/`** khi là các widget con nhỏ gắn chặt với nghiệp vụ riêng của module đó (trong khi `components/<feature>_view.dart` giữ bố cục tổng thể màn hình).
 
 ## 2. Hợp đồng thiết kế Shared Widget (Customizable by Default)
 
